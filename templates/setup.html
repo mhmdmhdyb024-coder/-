@@ -1,1 +1,167 @@
 
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>راه‌اندازی انضباط‌یار</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            font-family: Tahoma, sans-serif;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            background: linear-gradient(135deg, #063b2c, #087b50);
+        }
+
+        .container {
+            width: 100%;
+            max-width: 480px;
+            background: white;
+            padding: 35px;
+            border-radius: 20px;
+            box-shadow: 0 15px 45px #002d2044;
+        }
+
+        .logo {
+            text-align: center;
+            font-size: 48px;
+            margin-bottom: 10px;
+        }
+
+        h1 {
+            text-align: center;
+            color: #075c40;
+            margin-bottom: 8px;
+        }
+
+        .description {
+            text-align: center;
+            color: #777;
+            font-size: 14px;
+            line-height: 2;
+            margin-bottom: 25px;
+        }
+
+        label {
+            display: block;
+            margin: 17px 0 8px;
+            color: #234b3d;
+            font-weight: bold;
+            font-size: 14px;
+        }
+
+        input {
+            width: 100%;
+            padding: 13px;
+            border: 1px solid #d9e5df;
+            border-radius: 10px;
+            outline: none;
+            font-size: 14px;
+        }
+
+        input:focus {
+            border-color: #078451;
+            box-shadow: 0 0 0 3px #07845118;
+        }
+
+        button {
+            width: 100%;
+            padding: 15px;
+            margin-top: 25px;
+            border: none;
+            border-radius: 10px;
+            background: #087b50;
+            color: white;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #055d3c;
+        }
+
+        .message {
+            padding: 12px;
+            margin-bottom: 10px;
+            border-radius: 8px;
+            background: #fff0f0;
+            color: #b42318;
+            font-size: 13px;
+            line-height: 1.8;
+        }
+
+        .footer {
+            text-align: center;
+            color: #999;
+            font-size: 11px;
+            margin-top: 25px;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+
+        <div class="logo">🏫</div>
+
+        <h1>انضباط‌یار</h1>
+
+        <div class="description">
+            به سامانه مدیریت انضباط دانش‌آموزان خوش آمدید.
+            <br>
+            برای شروع، حساب مدیر اصلی را ایجاد کنید.
+        </div>
+
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% for category, message in messages %}
+                <div class="message">{{ message }}</div>
+            {% endfor %}
+        {% endwith %}
+
+        <form method="POST">
+
+            <input type="hidden" name="csrf_token"
+                   value="{{ csrf_token() }}">
+
+            <label>نام سامانه</label>
+            <input type="text" name="title"
+                   value="انضباط‌یار" required>
+
+            <label>نام و نام خانوادگی مدیر</label>
+            <input type="text" name="fullname"
+                   placeholder="نام مدیر را وارد کنید" required>
+
+            <label>نام کاربری</label>
+            <input type="text" name="username"
+                   placeholder="حداقل ۳ نویسه" required>
+
+            <label>رمز عبور</label>
+            <input type="password" name="password"
+                   placeholder="حداقل ۱۰ نویسه" required>
+
+            <label>تکرار رمز عبور</label>
+            <input type="password" name="password2"
+                   placeholder="رمز عبور را دوباره وارد کنید" required>
+
+            <button type="submit">
+                ایجاد سامانه و حساب مدیر
+            </button>
+
+        </form>
+
+        <div class="footer">
+            سامانه مستقل انضباط‌یار
+        </div>
+
+    </div>
+</body>
+</html>
